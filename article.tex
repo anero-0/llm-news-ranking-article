@@ -16,9 +16,8 @@
 % --- Название ---
 \title{Сравнение pointwise, pairwise и listwise ранжирования новостей разными LLM на датасете MIND}
 
-% --- Авторы ---
+% --- Автор ---
 \misisauthor{С.~О.~Галачинский}{кафедра инженерной кибернетики НИТУ «МИСИС»}{Москва, Россия}{m2312121@edu.misis.ru}
-\misisauthor{А.~С.~Лыкошин}{кафедра инженерной кибернетики НИТУ «МИСИС»}{Москва, Россия}{supervisor@misis.ru} % TODO: заменить на актуальную почту руководителя
 
 % --- Аннотация (120–200 слов, единым абзацем) ---
 \abstract{%
@@ -192,23 +191,21 @@
 
 \begin{figure*}[t]
   \centering
-  {\setlength{\fboxsep}{6pt}%
-  \fbox{\parbox[c]{0.95\textwidth}{%
-    \footnotesize
-    \centering
-    \begin{tabular}{@{}c c c c c@{}}
-      \fbox{\parbox[c]{0.17\textwidth}{\centering\textbf{1. Выборка}\\\texttt{MINDsmall\_dev}\\150 показов\\$\text{seed}=42$, shuffle}} &
-      $\longrightarrow$ &
-      \fbox{\parbox[c]{0.21\textwidth}{\centering\textbf{2. Инференс}\\LM Studio 0.4.29 (ROCm)\\RX 7600 XT 16~ГБ\\4 режима LLM / 4 baselines}} &
-      $\longrightarrow$ &
-      \fbox{\parbox[c]{0.23\textwidth}{\centering\textbf{3. Устойчивый парсер}\\\texttt{parse\_listwise\_ranking}\\Поиск длинной цепи \texttt{>}\\Флаг \texttt{verbose\_fallback}}} \\[20pt]
-      & & & & $\downarrow$ \\[4pt]
-      & &
-      \fbox{\parbox[c]{0.38\textwidth}{\centering\textbf{5. Статистический анализ}\\Парный бутстрэп ($10~000$), тест Уилкоксона,\\проверка ничьих и мультиинтересов}} &
-      $\longleftarrow$ &
-      \fbox{\parbox[c]{0.23\textwidth}{\centering\textbf{4. Метрики}\\AUC, MRR, nDCG@5/10\\Токены, задержка, tok/s}}
-    \end{tabular}%
-  }}}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}%
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tabular}{@{}c c c c c@{}}
+    \fbox{\parbox[c]{0.17\textwidth}{\centering\textbf{1. Выборка}\\\texttt{MINDsmall\_dev}\\150 показов\\$\text{seed}=42$, shuffle}} &
+    $\longrightarrow$ &
+    \fbox{\parbox[c]{0.22\textwidth}{\centering\textbf{2. Инференс}\\LM Studio 0.4.29 (ROCm)\\RX 7600 XT 16~ГБ\\4 режима LLM / 4 baselines}} &
+    $\longrightarrow$ &
+    \fbox{\parbox[c]{0.24\textwidth}{\centering\textbf{3. Устойчивый парсер}\\\texttt{parse\_listwise\_ranking}\\Поиск длинной цепи \texttt{>}\\Флаг \texttt{verbose\_fallback}}} \\[22pt]
+    & & & & $\downarrow$ \\[4pt]
+    & &
+    \fbox{\parbox[c]{0.38\textwidth}{\centering\textbf{5. Статистический анализ}\\Парный бутстрэп ($10~000$), тест Уилкоксона,\\проверка ничьих и мультиинтересов}} &
+    $\longleftarrow$ &
+    \fbox{\parbox[c]{0.24\textwidth}{\centering\textbf{4. Метрики}\\AUC, MRR, nDCG@5/10\\Токены, задержка, tok/s}}
+  \end{tabular}}%
   \caption{Общий пайплайн экспериментального стенда для оценки локальных LLM и baseline-методов}
   \label{fig:pipeline}
 \end{figure*}
@@ -291,7 +288,7 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/ndcg10_vs_latency.png}
+  \includegraphics[width=0.82\textwidth]{figures/ndcg10_vs_latency.png}
   \caption{Зависимость качества ранжирования ($\mathrm{nDCG}@10$) от средней задержки на показ $\tau$ (логарифмическая шкала) для 11 конфигураций (без \texttt{Random}, имеющего $\tau = 0$)}
   \label{fig:pareto}
 \end{figure*}
@@ -313,7 +310,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{figures/tokens_by_paradigm.png}
+  \includegraphics[width=0.92\columnwidth]{figures/tokens_by_paradigm.png}
   \caption{Средний расход входных (prefill) и выходных токенов на один показ по восьми конфигурациям локальных LLM}
   \label{fig:tokens}
 \end{figure}
@@ -329,10 +326,10 @@
   \label{tab:ablation}
   \centering
   \footnotesize
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}llccccccc@{}}
     \toprule
-    \textbf{Модель} & \textbf{Режим} & \textbf{$\tau$, с} & \textbf{$T_{\mathrm{out}}$, ток} & \textbf{AUC} & \textbf{MRR} & \textbf{nDCG@10} & \textbf{\texttt{verbose\_fallback}} & \textbf{Жёсткие ошибки} \\
+    \textbf{Модель} & \textbf{Режим} & \textbf{$\tau$, с} & \textbf{$T_{\mathrm{out}}$, ток} & \textbf{AUC} & \textbf{MRR} & \textbf{nDCG@10} & \shortstack{\textbf{\texttt{verbose\_}}\\\textbf{\texttt{fallback}}} & \shortstack{\textbf{Жёсткие}\\\textbf{ошибки}} \\
     \midrule
     \texttt{qwen3.8-27b} & Think OFF & 9,512 & 164,8 & 0,6263 & 0,3423 & 0,4396 & 0,0\% & 10,7\% \\
     \texttt{qwen3.8-27b} & Think ON & 46,221 ($\times 4{,}86$) & 1~096,2 & 0,6549 ($+0{,}0286$) & 0,3655 ($+0{,}0232$) & 0,4657 ($+0{,}0261$) & 0,0\% & 11,3\% \\
@@ -347,7 +344,7 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.94\textwidth]{figures/errors_and_factors.png}
+  \includegraphics[width=0.85\textwidth]{figures/errors_and_factors.png}
   \caption{Диапазоны прироста $\mathrm{nDCG}@10$ по трём факторам (а) и разложение ошибок формата в listwise-режиме (б) для \texttt{qwen3.8-27b} и \texttt{ornith-1.5-9b}}
   \label{fig:errors}
 \end{figure*}
@@ -367,7 +364,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{figures/cases_comparison.png}
+  \includegraphics[width=0.92\columnwidth]{figures/cases_comparison.png}
   \caption{Сравнение $\mathrm{nDCG}@10$ для \texttt{qwen3.8-27b} (pointwise) и \texttt{bge-small-en-v1.5} на пяти крайних показах с максимальным расхождением}
   \label{fig:cases}
 \end{figure}
